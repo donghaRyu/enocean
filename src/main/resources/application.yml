@@ -1,0 +1,69 @@
+spring:
+    profiles: local
+    mvc:
+      static-path-pattern: /resources/**
+    datasource:
+      driver-class-name: org.mariadb.jdbc.Driver
+      url: jdbc:mariadb://192.168.0.18:3306/enocean?characterEncoding=UTF-8&allowMultiQueries=true
+      username: root
+      password: alan  
+logging:
+    config: classpath:log/logback-spring.xml
+mybatis:
+    configuration:
+        map-underscore-to-camel-case: true
+    mapper-locations: classpath:mapper/**/*Mapper.xml
+server:
+    port: 8082
+    address: 192.168.0.18
+custom:
+  path:
+    resourceUrl: 'http://192.168.0.18:8082/resources'
+    websocketUrl: 'ws://192.168.0.18:8082/webSocket'
+    
+---
+spring:
+    profiles: dev
+    mvc:
+      static-path-pattern: /resources/**
+    datasource:
+        url: jdbc:mariadb://127.0.0.1:3306/enocean?characterEncoding=UTF-8&allowMultiQueries=true
+        driver-class-name: org.mariadb.jdbc.Driver
+        username: root
+        password: alaneoqkr!@#
+logging:
+    config: classpath:log/logback-spring.xml
+mybatis:
+    configuration:
+        map-underscore-to-camel-case: true
+    mapper-locations: classpath:mapper/**/*Mapper.xml
+server:
+    port: 29912
+    address: 127.0.0.1
+custom:
+    path:
+      resourceUrl: 'http://iot.alancorp.co.kr/resources'
+      websocketUrl: 'ws://iot.alancorp.co.kr/webSocket'
+---
+spring:
+    profiles: prod
+    mvc:
+      static-path-pattern: /resources/**
+    datasource:
+        url: jdbc:mariadb://127.0.0.1:3306/enocean?characterEncoding=UTF-8&allowMultiQueries=true
+        driver-class-name: org.mariadb.jdbc.Driver
+        username: root
+        password: alaneoqkr!@#
+logging:
+    config: classpath:log/logback-spring.xml
+mybatis:
+    configuration:
+        map-underscore-to-camel-case: true
+    mapper-locations: classpath:mapper/**/*Mapper.xml
+server:
+    port: 29912
+    address: 127.0.0.1
+custom:
+    path:
+      resourceUrl: 'http://iot.alancorp.co.kr/resources'
+      websocketUrl: 'ws://iot.alancorp.co.kr/webSocket'

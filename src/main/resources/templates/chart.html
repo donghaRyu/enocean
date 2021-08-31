@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorator="layout/default">
+<head>
+<meta charset="UTF-8" />
+<title>Insert title here</title>
+</head>
+
+<!-- 페이지 CSS 추가 -->
+<th:block layout:fragment="page-css">
+	<link rel="stylesheet" th:href="${@environment.getProperty('custom.path.resourceUrl')} + @{/css/chart/chart.css}" />
+</th:block>
+<!-- 페이지 스크립트 추가 -->
+<th:block layout:fragment="page-script">
+	<script th:src="${@environment.getProperty('custom.path.resourceUrl')} + @{/lib/chart/util.js}"></script>
+	<script type="text/javascript" th:src="${@environment.getProperty('custom.path.resourceUrl')} + @{/js/chart/chart.js?versionId=1.0.1}"></script>
+</th:block>
+
+
+<!-- 페이지 내용 -->
+<div layout:fragment="content" id="layout">
+	<div class="container-fluid">
+	<div class="d-sm-flex align-items-center justify-content-between mb-4">
+		<h1 class="h3 mb-0 text-gray-800">CHART</h1>
+	</div>
+	<div class="form-group">
+		<select class="form-control" name="sensors" id="sensors" onchange="selectSensor(this);" >
+			<option th:attr="value=${sensorData.clientMacAddress}" th:each="sensorData : ${data.list}" th:text="${sensorData.clientName}"></option>
+		</select>
+		<input type="hidden" id="selectSensor">
+	</div>
+	<div class="bodyData">
+		<div class="row" id="row1">
+			<div class="card shadow mb-4">
+				<div class="card-header py-3">
+					<p>Energy Level</p>
+				</div>
+				<div class="card-body">
+					<canvas id="myChart1" class="chart1"></canvas>
+				</div>
+			</div>
+			<div class="card shadow mb-4">
+				<div class="card-header py-3">
+					<p>Sensor Illuminance</p>
+				</div>
+				<div class="card-body">
+					<canvas id="myChart2" class="chart2"></canvas>
+				</div>
+			</div>
+		</div>
+		<div class="row" id="row2">
+			<div class="card shadow mb-4">
+				<div class="card-header py-3">
+					<p>Temperature</p>
+				</div>
+				<div class="card-body">
+					<canvas id="myChart3" class="chart3"></canvas>
+				</div>
+			</div>
+			<div class="card shadow mb-4">
+				<div class="card-header py-3">
+					<p>Relative Humidity</p>
+				</div>
+				<div class="card-body">
+					<canvas id="myChart4" class="chart4"></canvas>
+				</div>
+			</div>
+		</div>
+		<div class="row" id="row3">
+			<div class="card shadow mb-4">
+				<div class="card-header py-3">
+					<p>RSSI</p>
+				</div>
+				<div class="card-body">
+					<canvas id="myChart5" class="chart5"></canvas>
+				</div>
+			</div>
+			<div class="card shadow mb-4 noChart">
+				<div class="acceleration otherItem">
+					<div class="card-header py-3">
+						<p>Acceleration Vector</p>
+					</div>
+					<div class="card-body">
+						<p id="accX">X=0</p>
+						<p id="accY">Y=0</p>
+						<p id="accZ">Z=0</p>
+						<p id="upChk"></p>
+					</div>
+				</div>
+				<div class="contactSensor otherItem">
+					<div class="card-header py-3">
+						<p>Contact Sensor</p>
+					</div>
+					<div class="card-body" id="contact">
+					<p></p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="row" id="row4">
+			<div class="card shadow mb-4 swB">
+				<div class="card-header py-3 sw1">
+					<p>SWITCH1</p>
+				</div>
+				<div class="card-body sw1" >
+					<img id="sw1On" th:src="${@environment.getProperty('custom.path.resourceUrl')} + @{/image/on.png}" />
+					<img id="sw1Off" th:src="${@environment.getProperty('custom.path.resourceUrl')} + @{/image/off.png}" />
+				</div>
+			</div>
+			<div class="card shadow mb-4 swB">
+				<div class="card-header py-3 sw1">
+					<p>SWITCH2</p>
+				</div>
+				<div class="card-body sw1" >
+					<img id="sw2On" th:src="${@environment.getProperty('custom.path.resourceUrl')} + @{/image/on.png}" />
+					<img id="sw2Off" th:src="${@environment.getProperty('custom.path.resourceUrl')} + @{/image/off.png}" />
+				</div>
+			</div>
+			<div class="card shadow mb-4 swB">
+				<div class="card-header py-3 sw1">
+					<p>SWITCH3</p>
+				</div>
+				<div class="card-body sw1" >
+					<img id="sw3On" th:src="${@environment.getProperty('custom.path.resourceUrl')} + @{/image/on.png}" />
+					<img id="sw3Off" th:src="${@environment.getProperty('custom.path.resourceUrl')} + @{/image/off.png}" />
+				</div>
+			</div>
+			<div class="card shadow mb-4 swB">
+				<div class="card-header py-3 sw1">
+					<p>SWITCH4</p>
+				</div>
+				<div class="card-body sw1" >
+					<img id="sw4On" th:src="${@environment.getProperty('custom.path.resourceUrl')} + @{/image/on.png}" />
+					<img id="sw4Off" th:src="${@environment.getProperty('custom.path.resourceUrl')} + @{/image/off.png}" />
+				</div>
+			</div>
+		</div>
+	</div>
+	</div>
+</div>
+</html>
+

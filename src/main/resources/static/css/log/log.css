@@ -1,0 +1,53 @@
+@charset "UTF-8";
+
+#container{
+	text-align: center;
+	width: 80%;
+	margin: auto;
+	margin-top:3%;
+}
+
+.card{
+	margin-bottom: 5%;
+	height: 700px;
+	background-color: black;
+	color: white;
+	overflow: auto;
+	text-align: left;
+}
+
+h1 {
+	margin-top: 3%;
+	margin-left: 3%;
+}
+
+P{
+	margin : 0px;
+}
+
+img{
+	box-shadow: 0px 0px 20px #000;
+	width: 80%;
+	height: 35px;
+}
+::-webkit-scrollbar {
+  width: 15px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #9c9da5;
+  background-clip: padding-box;
+  border-radius :5px;
+  border: 2px solid transparent;
+}
+::-webkit-scrollbar-track {
+  background-color: #c0c0c0;
+  box-shadow: inset 0px 0px 5px white;
+}
+
+#textConsole::-webkit-scrollbar-thumb {
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+#textConsole::-webkit-scrollbar-track {
+  box-shadow: inset 0px 0px 5px white;
+}

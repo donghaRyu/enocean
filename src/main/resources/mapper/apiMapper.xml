@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="enocean.api.dao.RestApiDao">
+
+	<insert id="insertClient" parameterType="enocean.api.vo.RestRequestBodyVo" statementType="PREPARED">
+    	INSERT INTO CLIENT(
+    		CLIENT_NAME
+    		,CLIENT_MAC_ADDRESS
+    		,CLIENT_TYPE
+    		,REGISTER_DATE
+    	)
+    	VALUES(
+    		#{name}
+    		,#{macAddress}
+    		,#{type}
+    		,NOW()
+    	)
+   </insert>
+</mapper>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorator="layout/default">
+<head>
+<meta charset="UTF-8" />
+<title>Insert title here</title>
+</head>
+<!-- 페이지 CSS 추가 -->
+<th:block layout:fragment="page-css">
+	<link rel="stylesheet" th:href="${@environment.getProperty('custom.path.resourceUrl')} + @{/css/log/log.css}" />
+</th:block>
+<!-- 페이지 스크립트 추가 -->
+<th:block layout:fragment="page-script">
+	<script type="text/javascript" th:src="${@environment.getProperty('custom.path.resourceUrl')} + @{/js/log/log.js}"></script>
+</th:block>
+<!-- 페이지 내용 -->
+<div layout:fragment="content">
+	<h1>LOG DATA</h1>
+	<div id="container">
+		<div class="card shadow" id="textConsole">
+		</div>
+ 	</div>
+</div>
+</html>
+

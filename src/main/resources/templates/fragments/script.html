@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lagn="ko" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<!-- 공통으로 쓰이는 script파일을넣는다.-->
+<th:block th:fragment="scriptFragment">
+    <script th:src="${@environment.getProperty('custom.path.resourceUrl')} + @{/lib/sb-admin2/vendor/jquery/jquery.min.js}"></script>
+    <script th:src="${@environment.getProperty('custom.path.resourceUrl')} + @{/lib/sb-admin2/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
+    <script th:src="${@environment.getProperty('custom.path.resourceUrl')} + @{/lib/sb-admin2/vendor/jquery-easing/jquery.easing.min.js}"></script>
+    <script th:src="${@environment.getProperty('custom.path.resourceUrl')} + @{/lib/sb-admin2/js/sb-admin-2.min.js}"></script>
+    <!-- <script th:src="${@environment.getProperty('custom.path.resourceUrl')} + @{/lib/sb-admin2/vendor/chart.js/Chart.min.js}"></script> -->
+    <script th:src="${@environment.getProperty('custom.path.resourceUrl')} + @{/lib/sb-admin2/vendor/datatables/jquery.dataTables.js}"></script>
+    <script th:src="${@environment.getProperty('custom.path.resourceUrl')} + @{/lib/sb-admin2/vendor/datatables/dataTables.bootstrap4.js}"></script>
+	<script th:src="${@environment.getProperty('custom.path.resourceUrl')} + @{/js/common/common.js}"></script>
+	<script th:src="${@environment.getProperty('custom.path.resourceUrl')} + @{/lib/chart/moment.js}"></script>
+	<script th:src="${@environment.getProperty('custom.path.resourceUrl')} + @{/lib/chart/chartlib.js}"></script>
+    <th:block layout:fragment="page-script"></th:block>
+    <th:block layout:fragment="page-css">
+    </th:block>
+</th:block>
+</html>
